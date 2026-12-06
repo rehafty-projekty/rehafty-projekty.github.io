@@ -1,8 +1,12 @@
 name: Deploy GitHub Pages
 
+# Publishes the content of the mirror repo be7aas-alt/rehafty-projekty
+# (updated automatically with new designs) to rehafty-projekty.github.io.
 on:
   push:
     branches: [main]
+  schedule:
+    - cron: '*/30 * * * *'
   workflow_dispatch:
 
 permissions:
@@ -21,8 +25,11 @@ jobs:
       url: ${{ steps.deployment.outputs.page_url }}
     runs-on: ubuntu-latest
     steps:
-      - name: Checkout
+      - name: Checkout mirror content
         uses: actions/checkout@v7
+        with:
+          repository: be7aas-alt/rehafty-projekty
+          ref: main
 
       - name: Configure Pages
         uses: actions/configure-pages@v6
